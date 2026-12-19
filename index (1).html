@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Plug Energy Tracking &amp; Balcony Solar Setups | Plug &amp; Sun</title>
+<meta name="description" content="Track standby power with a smart plug energy monitor and offset daytime load with a plug-and-play balcony solar kit. Compare wattage, capacity and savings for apartments and homes.">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart Plug Energy Tracking &amp; Balcony Solar Setups">
+<meta property="og:description" content="Compare smart plug energy monitors and balcony solar kits by wattage, capacity and savings.">
+<meta property="og:image" content="https://example.com/assets/smart-plug.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#F5F3EE;--ink:#1C2120;--amber:#D97706;--sun:#E08E26;--forest:#1F513B;--line:#d6d0c2;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--disp:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#stage{position:fixed;top:0;right:0;width:46vw;height:100vh;z-index:0;transition:opacity .4s}
+#c{width:100%;height:100%;display:block}
+header{position:fixed;top:0;left:0;right:0;height:56px;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:var(--stone);border-bottom:1px solid var(--line)}
+.brand{font:800 1.25rem var(--disp);color:var(--ink);text-decoration:none}
+nav a{margin-left:1.4rem;color:var(--ink);text-underline-offset:4px}
+main{position:relative;z-index:1;padding:56px 4vw 0}
+#site{width:54vw}
+section{padding:3.5rem 0 1rem}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0 0 .8rem}
+h1{font-size:clamp(2.2rem,4.4vw,3.9rem);font-weight:800;margin-top:2rem}
+h2{font-size:clamp(1.6rem,2.6vw,2.3rem)}h3{font-size:1.15rem}
+.lead{font-size:1.15rem;max-width:34em}
+.feat{display:flex;gap:1rem;align-items:center;border:2px solid var(--ink);padding:.8rem;margin-top:1.6rem;max-width:34em;background:#fff}
+.feat img{width:96px;height:96px;object-fit:contain;background:#ece8de}
+.btn{display:inline-block;background:var(--forest);color:#fff;padding:.7rem 1.1rem;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--amber)}
+.lnk{margin-left:1rem;color:var(--ink);text-underline-offset:4px}
+.ctl{border:2px solid var(--ink);padding:1rem;background:#fff;display:grid;gap:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{padding:.5rem .9rem;border:2px solid var(--ink);background:var(--stone);font:inherit;cursor:pointer;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--stone)}
+.ctl label{display:grid;gap:.2rem;font-weight:600}
+.ctl output{font:500 1rem var(--mono);color:var(--forest);float:right}
+input[type=range]{width:100%;accent-color:var(--amber);min-height:32px}
+.ro{font:500 .95rem var(--mono);margin:0;padding-top:.6rem;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-top:1.4rem}
+.card{background:#fff;border:1px solid var(--ink);border-top:8px solid var(--forest);display:flex;flex-direction:column}
+.card[data-k=solar]{border-top-color:var(--amber)}
+.card img{width:100%;height:170px;object-fit:contain;background:#ece8de}
+.card>div{padding:1rem;display:flex;flex-direction:column;flex:1}
+.card p{margin:.2rem 0 .8rem;font-size:.95rem}
+dl{margin:0 0 1rem;display:grid;gap:.4rem}dl div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+dt{font-size:.9rem}dd{margin:0;font:500 .9rem var(--mono);text-align:right}dd.g{color:var(--forest)}
+.act{margin-top:auto!important}
+.note{font-size:.85rem;margin-top:1rem}
+.scn{display:grid;gap:1.4rem}.scn article{border-left:6px solid var(--sun);padding:.2rem 0 .2rem 1rem;max-width:36em}
+details{border-top:1px solid var(--ink);padding:.8rem 0;max-width:38em}details:last-child{border-bottom:1px solid var(--ink)}
+summary{font:600 1.1rem var(--disp);cursor:pointer}
+footer{position:relative;z-index:1;padding:2rem 4vw;font-size:.9rem}
+#admin{width:min(920px,100%)}
+#admin fieldset{border:2px solid var(--ink);margin:0 0 1rem;display:grid;gap:.5rem;background:#fff}
+#admin label{display:grid;gap:.15rem;font-size:.9rem;font-weight:600}
+#admin input,#admin textarea{font:.9rem var(--mono);padding:.45rem;border:1px solid var(--ink);width:100%;background:var(--stone)}
+#admin textarea{min-height:260px}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.row .btn.alt{background:var(--ink)}
+#msg{font-weight:600;min-height:1.6em}#msg.bad{color:#9b1c1c}#msg.ok{color:var(--forest)}
+@media(max-width:860px){
+#stage{top:56px;width:100%;height:32vh;background:var(--stone);border-bottom:1px solid var(--line)}
+#site{width:100%;padding-top:calc(32vh + 8px)}
+nav a{margin-left:.9rem}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><canvas id="c"></canvas></div>
+<header><a class="brand" href="/">Plug &amp; Sun</a>
+<nav aria-label="Primary"><a href="#compare">Compare</a><a href="#scenarios">Scenarios</a><a href="#faq">FAQs</a></nav></header>
+
+<main id="site">
+<section class="hero" aria-labelledby="h1">
+<h1 id="h1">Smart plug energy tracking &amp; balcony solar setups</h1>
+<p class="lead" id="lead">See where every watt goes with a smart plug energy monitor, then offset the daytime baseload with a plug-and-play balcony solar kit.</p>
+<div class="feat" id="feat"></div>
+</section>
+
+<section id="compare" aria-labelledby="h-cmp">
+<h2 id="h-cmp">Compare balcony solar kits and smart plug energy monitors</h2>
+<p>Move the controls and watch the balcony scene respond: panel size, sun output, energy flow and plug load all follow your settings.</p>
+<div class="ctl" role="group" aria-label="Comparison controls">
+<div class="chips" role="group" aria-label="Product type">
+<button type="button" data-t="all" aria-pressed="true">All</button>
+<button type="button" data-t="plug" aria-pressed="false">Smart plugs</button>
+<button type="button" data-t="solar" aria-pressed="false">Balcony solar</button></div>
+<label for="sw">Minimum wattage or load <output id="ow" for="sw"></output></label><input type="range" id="sw">
+<label for="ss">Output: sun hours per day <output id="os" for="ss"></output></label><input type="range" id="ss" step="0.1">
+<label for="sr">Electricity rate <output id="or" for="sr"></output></label><input type="range" id="sr" step="0.01">
+<p class="ro" id="ro" aria-live="polite"></p></div>
+<div id="grid" class="grid"></div>
+<p class="note">All figures are illustrative estimates. Solar output assumes about 80% system efficiency and 80% self-use; plug savings assume 70% of avoidable standby is switched off. Your tariff, shading and habits will change the result.</p>
+</section>
+
+<section id="scenarios" aria-labelledby="h-scn"><h2 id="h-scn">Apartment and home scenarios</h2><div class="scn" id="scn"></div></section>
+<section id="faq" aria-labelledby="h-faq"><h2 id="h-faq">Frequently asked questions</h2><div id="faqs"></div></section>
+</main>
+
+<main id="admin" hidden>
+<section><h1 style="font-size:2rem">Admin</h1>
+<p>Edits save in this browser. Export the JSON to publish them, or import a file to restore. Scenarios, FAQs, page copy and slider ranges are edited in the JSON box below, then applied with Apply JSON.</p>
+<p id="msg" role="status"></p>
+<div id="items"></div>
+<div class="row"><button class="btn" id="add" type="button">Add item</button><button class="btn alt" id="exp" type="button">Export JSON</button><button class="btn alt" id="cp" type="button">Copy JSON</button><button class="btn alt" id="rst" type="button">Reset to defaults</button></div>
+<label for="json" style="font-weight:600">Full site JSON</label><textarea id="json" spellcheck="false" style="width:100%"></textarea>
+<div class="row"><button class="btn" id="app" type="button">Apply JSON</button><label class="btn alt" style="cursor:pointer">Import .json file<input id="file" type="file" accept=".json,application/json" hidden></label></div></section>
+</main>
+<footer>&copy; Plug &amp; Sun. Product links lead to third-party retailers.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),LS='plugsun.v1';
+const SR='https://www.amazon.com/s?k=',GUIDE='https://www.energy.gov/energysaver/estimating-appliance-and-home-electronic-energy-use',PV='https://pvwatts.nrel.gov/';
+const DEF={
+site:{h1:"Smart plug energy tracking & balcony solar setups",lead:"See where every watt goes with a smart plug energy monitor, then offset the daytime baseload with a plug-and-play balcony solar kit."},
+ranges:{w:[50,2000,100],sun:[2,7,4.5],rate:[0.08,0.5,0.2]},
+items:[
+{id:"plug-monitor",type:"plug",name:"Wi-Fi smart plug energy monitor",img:"assets/smart-plug.png",alt:"White round Wi-Fi smart plug with a power button and status lights",watts:1800,standby:8,price:"",note:"Live wattage readout, scheduler and kWh history for one appliance.",buy:SR+"wifi+smart+plug+energy+monitor",spec:GUIDE},
+{id:"plug-mini",type:"plug",name:"Mini smart outlet monitor with app",img:"assets/mini-smart-outlet.png",alt:"Compact smart outlet with app-based power monitoring",watts:1200,standby:4,price:"",note:"Small footprint for routers, lamps and chargers on a crowded wall.",buy:"https://www.walmart.com/search?q=smart+outlet+monitor+with+app",spec:""},
+{id:"plug-strip",type:"plug",name:"Smart power strip with surge protection",img:"assets/smart-power-strip.png",alt:"Smart power strip with surge protection and individual outlets",watts:1800,standby:14,price:"",note:"Cuts standby for a whole desk or TV stand, with surge protection.",buy:"https://www.bestbuy.com/site/searchpage.jsp?st=smart+power+strip+surge+protector",spec:GUIDE},
+{id:"solar-400",type:"solar",name:"Plug-and-play balcony solar kit, 400 Wp",img:"assets/balcony-solar-400.png",alt:"Single balcony solar panel with micro inverter and plug cable",watts:400,standby:0,price:"",note:"One-panel kit with a micro inverter for a small balcony or railing.",buy:SR+"balcony+solar+kit+plug+and+play",spec:PV},
+{id:"solar-800",type:"solar",name:"Balcony solar kit with 800 W microinverter",img:"assets/balcony-solar-800.png",alt:"Two-panel balcony solar kit with an 800 W microinverter",watts:800,standby:0,price:"",note:"Two panels for apartments with more daytime baseload to offset.",buy:"https://www.homedepot.com/s/balcony%20solar%20kit",spec:PV},
+{id:"solar-station",type:"solar",name:"Balcony power station with solar input",img:"assets/balcony-power-station.png",alt:"Portable power station with solar panel for balcony use",watts:600,standby:0,price:"",note:"Battery storage for evening use and short outages.",buy:"https://www.ebay.com/sch/i.html?_nkw=balcony+power+station",spec:""}],
+scenarios:[
+{t:"Apartment balcony: daytime baseload offset",b:"While you are out, the fridge, router and standby devices keep drawing power. A plug-in kit on the railing covers part of that load. Put a smart plug on the fridge to see how much of it the panel really meets, and check your building rules and local permit requirements first."},
+{t:"Home office and entertainment standby",b:"Put the PC, monitors and dock on one metered plug or power strip and schedule it off overnight. Do the same for the TV stand to find out what the standby draw costs you each month."},
+{t:"Kitchen, laundry and appliance draw",b:"Metering the fridge, coffee maker and dehumidifier shows which ones run longest. Heavy loads such as water heaters and space heaters can exceed a plug’s amp rating, so read the rating before plugging in."},
+{t:"Renters and small spaces",b:"A flexible or single-panel kit needs no roof access and can move with you. Power the router and a laptop from a small power station, and track the saving with one plug."}],
+faqs:[
+{q:"Do smart plugs use standby power?",a:"Yes, a small amount for their own Wi-Fi radio, usually around a watt or two. They pay off when they switch off devices that draw much more on standby."},
+{q:"Do smart plugs reduce my electricity bill?",a:"Indirectly. A metered plug shows what each appliance uses, and a scheduler stops vampire power overnight. The saving depends on your tariff and habits."},
+{q:"Can I use a smart plug on a water heater or space heater?",a:"Only if the plug’s amp rating covers the load. Many plugs top out near 15 A or 1,800 W, and heaters often reach that. Check the rating and the appliance label."},
+{q:"How much power does a balcony solar kit produce?",a:"Roughly rated watts times sun hours times 0.8. A 400 Wp panel with 4 sun hours gives about 1.3 kWh a day."},
+{q:"Do I need a permit for balcony solar?",a:"Rules vary by country, region, landlord and utility. Some places cap plug-in inverters near 800 W and may require registration or net metering approval. Check before you buy."},
+{q:"What is the best angle for a balcony solar panel?",a:"Face the panel toward the sun’s path, south in the northern hemisphere, and tilt it close to your latitude. Railing mounts lose some output, so test your site in a solar calculator."},
+{q:"Micro inverter or string inverter for a balcony?",a:"A micro inverter converts each panel on its own, so shade on one panel does not drag down the other. It is the usual choice for one or two panels."},
+{q:"Can a smart plug restart my router or keep it running on solar?",a:"A plug can power-cycle a router on a schedule or when it drops offline. To keep it running through outages, pair it with a small solar-charged power station."}]};
+const FB="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#E9E5DB"/><circle cx="50" cy="50" r="28" fill="#fff" stroke="#1F513B" stroke-width="3"/><rect x="39" y="36" width="6" height="14" fill="#1C2120"/><rect x="55" y="36" width="6" height="14" fill="#1C2120"/></svg>');
+window.FB=FB;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^(https?:\/\/|assets\/|\/)/.test(u||'')?u:'';
+const IMG=(i,w,h)=>`<img src="${esc(url(i.img)||FB)}" alt="${esc(i.alt)}" width="${w}" height="${h}" loading="lazy" onerror="this.onerror=null;this.src=window.FB">`;
+let D,S={t:'all',w:100,sun:4.5,rate:.2};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}};
+function valid(o){
+if(!o||typeof o!=='object'||Array.isArray(o))return'The JSON root must be an object.';
+if(!Array.isArray(o.items)||!o.items.length)return'"items" must be a non-empty array.';
+for(const[n,x]of o.items.entries()){
+if(!x||!x.id||!x.name)return`items[${n}] needs an id and a name.`;
+if(!['plug','solar'].includes(x.type))return`items[${n}].type must be "plug" or "solar".`;
+if(typeof x.watts!=='number'||x.watts<=0)return`items[${n}].watts must be a positive number.`;
+for(const f of['img','buy','spec'])if(x[f]&&!url(x[f]))return`items[${n}].${f} must start with http://, https://, assets/ or /.`}
+if(!Array.isArray(o.faqs)||!Array.isArray(o.scenarios))return'"faqs" and "scenarios" must be arrays.';
+const r=o.ranges;if(!r||!['w','sun','rate'].every(k=>Array.isArray(r[k])&&r[k].length===3&&r[k].every(Number.isFinite)&&r[k][0]<r[k][1]))return'"ranges" needs w, sun and rate as [min, max, default].';
+return null}
+const calc=i=>{
+if(i.type==='solar'){const k=i.watts*S.sun*365*.8/1000;return{rated:i.watts+' Wp',cap:Math.round(k)+' kWh/yr ('+(k/365).toFixed(1)+' a day)',sav:k*.8*S.rate}}
+const k=i.standby/1000*8760*.7;return{rated:'up to '+i.watts+' W',cap:'0 to '+i.watts+' W metering',sav:k*S.rate}};
+const vis=()=>D.items.filter(i=>(S.t==='all'||i.type===S.t)&&i.watts>=S.w);
+function draw(){
+const v=vis(),f=D.items.find(i=>i.type==='plug')||D.items[0];
+$('#h1').textContent=D.site.h1;$('#lead').textContent=D.site.lead;
+$('#feat').innerHTML=IMG(f,96,96)+`<div><strong>${esc(f.name)}</strong><p style="margin:.2rem 0 .6rem">${esc(f.note)}</p><a class="btn" href="${esc(url(f.buy))}" target="_blank" rel="noopener noreferrer">Buy It Now</a></div>`;
+$('#grid').innerHTML=v.length?v.map(i=>{const c=calc(i),sp=url(i.spec);return`<article class="card" data-k="${i.type}" tabindex="0">${IMG(i,250,170)}<div><h3>${esc(i.name)}</h3><p>${esc(i.note)}</p><dl><div><dt>Type</dt><dd>${i.type==='solar'?'Balcony solar':'Smart plug'}</dd></div><div><dt>Wattage</dt><dd>${c.rated}</dd></div><div><dt>Capacity</dt><dd>${c.cap}</dd></div><div><dt>Est. savings</dt><dd class="g">$${c.sav.toFixed(0)} a year</dd></div></dl><p class="act"><a class="btn" href="${esc(url(i.buy))}" target="_blank" rel="noopener noreferrer">Buy It Now</a>${sp?`<a class="lnk" href="${esc(sp)}" target="_blank" rel="noopener noreferrer">Specs and guide</a>`:''}</p></div></article>`}).join(''):'<p>No items match. Lower the minimum wattage or switch the type filter.</p>';
+$('#scn').innerHTML=D.scenarios.map(s=>`<article><h3>${esc(s.t)}</h3><p>${esc(s.b)}</p></article>`).join('');
+$('#faqs').innerHTML=D.faqs.map(q=>`<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('');
+$('#ow').textContent=S.w+' W';$('#os').textContent=S.sun.toFixed(1)+' h';$('#or').textContent='$'+S.rate.toFixed(2)+'/kWh';
+$('#ro').textContent=`Load ${S.w} W, sun ${S.sun.toFixed(1)} h/day, rate $${S.rate.toFixed(2)}/kWh. Showing ${v.length} of ${D.items.length} items.`;
+ld();sync(v)}
+function ld(){
+let s=$('#ld');if(!s){s=document.createElement('script');s.id='ld';s.type='application/ld+json';document.head.appendChild(s)}
+const abs=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
+s.textContent=JSON.stringify({"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Plug & Sun","url":location.origin+"/"},
+...D.items.map(i=>({"@type":"Product","name":i.name,"description":i.note,"image":abs(i.img),"offers":Object.assign({"@type":"Offer","url":i.buy,"availability":"https://schema.org/InStock"},i.price?{price:String(i.price),priceCurrency:"USD"}:{})})),
+{"@type":"FAQPage","mainEntity":D.faqs.map(q=>({"@type":"Question","name":q.q,"acceptedAnswer":{"@type":"Answer","text":q.a}}))}]})}
+function sync(v){
+if(!window.sync3)return;const R=D.ranges,n=(x,[a,b])=>(x-a)/(b-a),sol=v.filter(i=>i.type==='solar');
+sync3({w:n(S.w,R.w),sun:n(S.sun,R.sun),bar:Math.min(1,Math.max(0,...v.map(i=>calc(i).sav))/250),ps:sol.length?.7+.55*Math.max(...sol.map(i=>i.watts))/1000:.6})}
+function setup(){
+for(const[id,k]of[['sw','w'],['ss','sun'],['sr','rate']]){const e=$('#'+id),r=D.ranges[k];e.min=r[0];e.max=r[1];if(k==='w')e.step=10;S[k]=Math.min(r[1],Math.max(r[0],S[k]===undefined?r[2]:S[k]));e.value=S[k]}
+S.w=D.ranges.w[2];S.sun=D.ranges.sun[2];S.rate=D.ranges.rate[2];
+for(const[id,k]of[['sw','w'],['ss','sun'],['sr','rate']])$('#'+id).value=S[k]}
+for(const[id,k]of[['sw','w'],['ss','sun'],['sr','rate']])$('#'+id).addEventListener('input',e=>{S[k]=+e.target.value;draw()});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{S.t=b.dataset.t;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+const g=$('#grid'),fk=e=>{const c=e.target.closest('.card');window.focus3&&focus3(c?c.dataset.k:0)};
+g.addEventListener('pointerover',fk);g.addEventListener('focusin',fk);g.addEventListener('pointerleave',()=>window.focus3&&focus3(0));
+
+/* admin */
+const F=[['name','Name'],['img','.png image URL or path'],['alt','Image alt text'],['buy','"Buy It Now" link'],['spec','Optional specs or guide link (leave empty to hide)'],['watts','Rated W or Wp'],['standby','Avoidable standby W (plugs)'],['price','Price, numbers only (optional)']];
+const msg=(t,ok)=>{const m=$('#msg');m.textContent=t;m.className=ok?'ok':'bad'};
+function adm(){
+$('#items').innerHTML=D.items.map((it,n)=>`<fieldset><legend>${esc(it.name)} (${it.type})</legend>${F.map(([f,l])=>`<label>${l}<input data-n="${n}" data-f="${f}" value="${esc(it[f]??'')}"></label>`).join('')}<div><button class="btn alt" type="button" data-rm="${n}">Remove item</button></div></fieldset>`).join('');
+$('#json').value=JSON.stringify(D,null,2)}
+$('#items').addEventListener('input',e=>{const t=e.target,n=+t.dataset.n,f=t.dataset.f;if(f===undefined)return;
+D.items[n][f]=['watts','standby'].includes(f)?+t.value||0:t.value;
+if(['img','buy','spec'].includes(f)&&t.value&&!url(t.value))msg(`${f} must start with http://, https://, assets/ or /.`);else msg('Saved in this browser.',1);
+save();$('#json').value=JSON.stringify(D,null,2);draw()});
+$('#items').addEventListener('click',e=>{const n=e.target.dataset.rm;if(n===undefined)return;if(D.items.length<2)return msg('Keep at least one item.');D.items.splice(+n,1);save();adm();draw();msg('Item removed.',1)});
+$('#add').onclick=()=>{D.items.push({id:'item-'+Date.now(),type:'plug',name:'New item',img:'assets/new-item.png',alt:'Describe the image',watts:1000,standby:5,price:'',note:'Short description.',buy:'https://',spec:''});save();adm();draw();msg('Item added. Set its type in the JSON box if it is a solar kit.',1)};
+function load(o,label){const e=valid(o);if(e)return msg('Not applied. '+e);D=o;save();setup();adm();draw();msg(label,1)}
+$('#app').onclick=()=>{let o;try{o=JSON.parse($('#json').value)}catch(e){return msg('Not applied. Invalid JSON: '+e.message)}load(o,'JSON applied and saved.')};
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()),'Imported '+f.name+'.')}catch(x){msg('Not applied. Invalid JSON: '+x.message)}e.target.value=''};
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='site.json';a.click();URL.revokeObjectURL(a.href);msg('Exported site.json.',1)};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(D,null,2));msg('JSON copied.',1)}catch(e){$('#json').select();msg('Copy blocked. The JSON is selected; press Ctrl+C.')}};
+$('#rst').onclick=()=>{load(clone(DEF),'Defaults restored.')};
+function route(){
+const a=location.hash==='#admin'||/\/admin\/?$/.test(location.pathname);
+$('#site').hidden=a;$('#admin').hidden=!a;$('#stage').style.opacity=a?.12:1;
+let m=document.querySelector('meta[name=robots]');if(a&&!m){m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m)}if(!a&&m)m.remove();
+if(a)adm()}
+addEventListener('hashchange',route);
+
+/* 3D */
+function init3D(){
+if(!window.THREE)return;const T=THREE,st=$('#stage'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const r=new T.WebGLRenderer({canvas:$('#c'),antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,60);
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o));
+const B=(w,h,d)=>new T.BoxGeometry(w,h,d);
+const add=(g,m,x,y,z,p=sc)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+sc.add(new T.HemisphereLight(0xfff4e0,0x6b665c,.7));
+const sun=new T.DirectionalLight(0xffd9a0,1.2);sun.position.set(-4,7,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sc.add(sun);
+const orb=new T.Mesh(new T.SphereGeometry(.4,24,16),new T.MeshBasicMaterial({color:0xE08E26}));sc.add(orb);
+add(B(7,.3,4),M(0xcfc8b8),0,-.15,0);add(B(7,3.4,.2),M(0xf5f3ee),0,1.55,-2);
+for(let i=0;i<8;i++)add(B(.08,1,.08),M(0x1c2120),-3.4+i*.97,.5,1.9);
+add(B(7,.08,.1),M(0x1c2120),0,1,1.9);
+const P=new T.Group();P.position.set(-1.6,1.1,.2);P.rotation.x=-.6;sc.add(P);
+const tc=document.createElement('canvas');tc.width=tc.height=256;const x=tc.getContext('2d');x.fillStyle='#16282e';x.fillRect(0,0,256,256);x.strokeStyle='#E08E26';x.lineWidth=2;for(let i=0;i<=256;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,256);x.moveTo(0,i);x.lineTo(256,i);x.stroke()}
+const tex=new T.CanvasTexture(tc),pm=M(0xffffff,{map:tex,emissive:0xE08E26,emissiveMap:tex,emissiveIntensity:.3,roughness:.25,metalness:.4});
+add(B(2.6,.08,1.7),M(0x9a9a94,{metalness:.6}),0,0,0,P);add(new T.PlaneGeometry(2.45,1.55),pm,0,.045,0,P).rotation.x=-Math.PI/2;
+add(B(.08,.9,.08),M(0x1c2120),-2.2,.45,.7);add(B(.08,.9,.08),M(0x1c2120),-1,.45,.7);
+const U=new T.Group();U.position.set(2,1.1,-1.75);sc.add(U);
+add(B(.9,.9,.06),M(0xe9e5db),0,0,0,U);add(new T.CylinderGeometry(.38,.38,.3,40),M(0xffffff,{roughness:.3}),0,0,.18,U).rotation.x=Math.PI/2;
+const ringM=M(0x1F513B,{emissive:0x1F513B,emissiveIntensity:.8});add(new T.TorusGeometry(.33,.025,12,48),ringM,0,0,.34,U);
+add(B(.05,.14,.03),M(0x1c2120),-.1,0,.35,U);add(B(.05,.14,.03),M(0x1c2120),.1,0,.35,U);
+const curve=new T.CatmullRomCurve3([[-1.2,.95,.7],[-.5,.15,1],[1,.1,.4],[1.9,.7,-1.2],[2,1.1,-1.5]].map(p=>new T.Vector3(...p)));
+add(new T.TubeGeometry(curve,40,.03,8),M(0x1c2120),0,0,0).castShadow=false;
+const pts=[...Array(14)].map(()=>{const m=new T.Mesh(new T.SphereGeometry(.07,10,8),new T.MeshBasicMaterial({color:0xE08E26}));sc.add(m);return m});
+const bar=add(B(.35,1,.35),M(0x1F513B),3,.5,1.2);
+const cur={w:.05,sun:.5,bar:.3,ps:1},tgt={...cur},amb=new T.Color(0xE08E26),look=new T.Vector3(),px={x:0,y:0};
+let fo=0,tf=0,ph=0,last=0;
+window.sync3=o=>Object.assign(tgt,o);window.focus3=k=>{tf=k==='solar'?-1:k==='plug'?1:0};
+addEventListener('pointermove',e=>{px.x=e.clientX/innerWidth-.5;px.y=e.clientY/innerHeight-.5});
+const rs=()=>{const w=st.clientWidth,h=st.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(rs).observe(st);rs();
+(function loop(t){requestAnimationFrame(loop);if(document.hidden)return;
+const dt=Math.min((t-last)/1000,.05);last=t;
+for(const k in cur)cur[k]+=(tgt[k]-cur[k])*.08;fo+=(tf-fo)*.06;
+const L=Math.min(1,Math.max(0,cur.w)),sp=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);
+ph+=dt*(.08+L*.7)*(rm?.3:1);pts.forEach((m,i)=>m.position.copy(curve.getPoint((ph+i/pts.length)%1)));
+ringM.emissive.set(0x1F513B).lerp(amb,L);ringM.emissiveIntensity=.7+(rm?0:.3*Math.sin(t*.003*(1+L*5)));
+pm.emissiveIntensity=.15+cur.sun*.9;sun.intensity=.7+cur.sun*1.1;sun.position.y=4+cur.sun*4;orb.position.copy(sun.position);
+P.scale.set(cur.ps,1,cur.ps);bar.scale.y=Math.max(.05,cur.bar*3);bar.position.y=bar.scale.y/2;
+const a=.55+sp*.9+px.x*.25-fo*.25,rad=9-Math.abs(fo)*2;
+cam.position.set(Math.sin(a)*rad,3.3+px.y*.6,Math.cos(a)*rad);
+look.set(fo<0?1.6*fo:2*fo,1,fo>0?-1.2*fo:0);cam.lookAt(look);r.render(sc,cam)})(0)}
+
+async function init(){
+D=null;
+try{const j=JSON.parse(localStorage.getItem(LS));if(!valid(j))D=j}catch(e){}
+if(!D){try{const r=await fetch('data/site.json');if(r.ok){const j=await r.json();if(!valid(j))D=j}}catch(e){}}
+if(!D)D=clone(DEF);
+setup();init3D();draw();route()}
+init()})();
+</script>
+</body>
+</html>
